@@ -38,4 +38,4 @@ python examples/feedback.py
 python -m pip wheel . --no-deps -w dist
 ```
 
-当前版本用于项目内部审阅，尚未向包索引或公开代码托管网站提交。项目所有者尚未指定对外开源许可证，示例模型和数据的分发条件应分别核实。项目名和包名是本地开发名称，未确认公共索引的占用情况。
+NFunc 采用 [MIT 许可证](../LICENSE)。[GitHub Releases](https://github.com/3800656636/NFunc/releases) 提供源码、协议文档、Python 安装包及校验清单。
