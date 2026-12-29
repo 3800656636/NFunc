@@ -1,0 +1,11 @@
+{
+  "format": "nfunc.program/1",
+  "inputs": {
+    "samples": {"dtype":"float32","shape":["B",19440],"semantic":"sound.mono16k"}
+  },
+  "nodes": [
+    {"id":"dsp","call":"sound.encode","args":{"samples":"$samples"}},
+    {"id":"model","call":"sound.classify","args":{"tokens":"dsp.tokens"}}
+  ],
+  "outputs": {"repeat":"model.repeat","bandlimit":"model.bandlimit","both":"model.program"}
+}

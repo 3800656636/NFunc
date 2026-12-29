@@ -1,0 +1,80 @@
+{
+  "spec": {
+    "abi": "nfunc.function/1",
+    "name": "hinge.will_tip",
+    "provider": "B",
+    "version": "1.0.0",
+    "inputs": {
+      "body": {
+        "dtype": "float64",
+        "shape": [
+          "B",
+          6
+        ],
+        "unit": "",
+        "semantic": "hinge.body.v1"
+      },
+      "force": {
+        "dtype": "float64",
+        "shape": [
+          "B"
+        ],
+        "unit": "N",
+        "semantic": "hinge.force"
+      }
+    },
+    "outputs": {
+      "tip": {
+        "dtype": "bool",
+        "shape": [
+          "B"
+        ],
+        "unit": "",
+        "semantic": "hinge.tip"
+      }
+    },
+    "effects": [],
+    "description": "Independent tipping branch. Simulated bodies only."
+  },
+  "fingerprint": "afeaabec7d931e071dc646fdf02d6ec6905639e0394e422ec91361798c5c047c",
+  "address": "/nfunc/1/88a92110040f742d689ae9b81144bffdfc010ca7d1e6cb10eef6d9957f505679",
+  "inputs": {
+    "body": [
+      [
+        1,
+        0.3,
+        0.15,
+        0.8,
+        1,
+        0.15
+      ],
+      [
+        1,
+        0.3,
+        0.15,
+        0.8,
+        1,
+        0.15
+      ]
+    ],
+    "force": [
+      3,
+      7
+    ]
+  },
+  "expected": {
+    "tip": [
+      false,
+      true
+    ]
+  },
+  "wire_output": {
+    "tip": {
+      "$nfunc.array": "|b1",
+      "shape": [
+        2
+      ],
+      "data": "AAE="
+    }
+  }
+}

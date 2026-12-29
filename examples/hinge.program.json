@@ -1,0 +1,13 @@
+{
+  "format":"nfunc.program/1",
+  "inputs":{
+    "body":{"dtype":"float64","shape":["B",6],"semantic":"hinge.body.v1"},
+    "wire":{"dtype":"float64","shape":["B"],"semantic":"hinge.wire"}
+  },
+  "nodes":[
+    {"id":"pick","call":"hinge.plan","args":{"body":"$body","wire":"$wire"}},
+    {"id":"tip","call":"hinge.will_tip","provider":"B","args":{"body":"$body","force":"pick.force"}},
+    {"id":"touch","call":"hinge.reaches_wire","provider":"A","args":{"body":"$body","force":"pick.force","wire":"$wire"}}
+  ],
+  "outputs":{"newtons":"pick.force","valid":"pick.valid","predicted_tip":"tip.tip","predicted_touch":"touch.reach"}
+}

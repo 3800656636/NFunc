@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nfunc.example/schema/v1/catalog.schema.json",
+  "type": "object",
+  "required": [
+    "format",
+    "functions"
+  ],
+  "properties": {
+    "format": {
+      "const": "nfunc.catalog/1"
+    },
+    "functions": {
+      "type": "array",
+      "items": {
+        "$ref": "function.schema.json"
+      }
+    }
+  },
+  "additionalProperties": false
+}

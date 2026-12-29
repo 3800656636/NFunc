@@ -1,0 +1,8 @@
+{
+  "format":"nfunc.launch/1",
+  "nodes":[
+    {"name":"features","functions":["sound.encode"]},
+    {"name":"audio","functions":["sound.classify"]},
+    {"name":"dynamics","functions":["hinge.critical_force","hinge.will_tip","hinge.reaches_wire","hinge.plan"]}
+  ]
+}

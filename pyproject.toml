@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nfunc-sdk"
+version = "0.1.1"
+description = "Typed neural functions, mixed graph compiler and local process runtime"
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = ["numpy>=1.24"]
+classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3"]
+
+[project.optional-dependencies]
+torch = ["torch>=2.1"]
+test = ["jsonschema>=4.20"]
+
+[project.scripts]
+nfunc = "nfunc.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["nfunc", "nfunc.*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"nfunc.models" = ["data/*", "*.in"]
+
+[tool.setuptools.data-files]
+"share/nfunc/examples/native" = ["examples/native/*.c", "examples/native/*.py"]
+"share/nfunc/schemas" = ["schemas/*.json"]
+"share/nfunc/examples" = ["examples/*.json", "examples/*.py", "examples/*.mjs"]
+"share/nfunc/docs" = ["docs/*.md"]

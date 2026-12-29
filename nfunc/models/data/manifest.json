@@ -1,0 +1,29 @@
+{
+  "format": "nfunc.example-weights/1",
+  "files": {
+    "tip_A.npz": {
+      "sha256": "46b9cc04dfe24df302e80fe8e8cc3b0736dae07902daa10516a61a85221b4b77",
+      "source_sha256": "83e4599e59d54032f19873adbfc2b5011d12d180e8891559b27aa6cd0c078684"
+    },
+    "reach_A.npz": {
+      "sha256": "5a90a6f60f53149057c87de2aaa0afdeac49d96be1bc64c825ae8a8458163609",
+      "source_sha256": "83e4599e59d54032f19873adbfc2b5011d12d180e8891559b27aa6cd0c078684"
+    },
+    "tip_B.npz": {
+      "sha256": "1dab8300e239a884b68aac866901a73d0ecaf5fda888e923a39ad148e8e7a776",
+      "source_sha256": "d9df4eaa3ebdfaea0d9a4510f3574b9b3d873d6a487cd257dded953e67013eef"
+    },
+    "reach_B.npz": {
+      "sha256": "b48a270b2e29af7842a9708ec2f20e4b27ef33d9b358f005be5b9b3372f63e3d",
+      "source_sha256": "d9df4eaa3ebdfaea0d9a4510f3574b9b3d873d6a487cd257dded953e67013eef"
+    },
+    "fixtures.npz": {
+      "sha256": "ea996451f84c948860585fef7c0e92f1e302ce13213b60e011958473e148200a",
+      "source_sha256": "ea996451f84c948860585fef7c0e92f1e302ce13213b60e011958473e148200a"
+    },
+    "sound.npz": {
+      "sha256": "c1343712333f3a6829575b0711d3a0882ca9d60610596076d9f8b632c58c142e",
+      "source_sha256": "3babedbf8b71334cbad27c1605ef37dbff40313eac357167525fed52cf89dfff"
+    }
+  }
+}

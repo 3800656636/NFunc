@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nfunc.example/schema/v1/function.schema.json",
+  "title": "NFunc function contract v1",
+  "type": "object",
+  "required": [
+    "name",
+    "inputs",
+    "outputs"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_.-]{0,126}$"
+    },
+    "port": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,62}$"
+    },
+    "tensor": {
+      "type": "object",
+      "required": [
+        "dtype"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dtype": {
+          "enum": [
+            "bool",
+            "int8",
+            "int16",
+            "int32",
+            "int64",
+            "uint8",
+            "uint16",
+            "uint32",
+            "uint64",
+            "float16",
+            "float32",
+            "float64"
+          ]
+        },
+        "shape": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              {
+                "$ref": "#/$defs/port"
+              }
+            ]
+          },
+          "default": []
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[^\\u0000]*$",
+          "default": ""
+        },
+        "semantic": {
+          "type": "string",
+          "maxLength": 256,
+          "pattern": "^[^\\u0000]*$",
+          "default": ""
+        }
+      }
+    },
+    "ports": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/port"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/tensor"
+      }
+    }
+  },
+  "properties": {
+    "abi": {
+      "const": "nfunc.function/1"
+    },
+    "name": {
+      "$ref": "#/$defs/name"
+    },
+    "provider": {
+      "$ref": "#/$defs/name",
+      "default": "local"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "default": "1.0.0"
+    },
+    "inputs": {
+      "$ref": "#/$defs/ports"
+    },
+    "outputs": {
+      "$ref": "#/$defs/ports",
+      "minProperties": 1
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 4096,
+      "pattern": "^[^\\u0000]*$"
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "state",
+          "io",
+          "random",
+          "actuate"
+        ]
+      },
+      "uniqueItems": true,
+      "default": []
+    }
+  }
+}

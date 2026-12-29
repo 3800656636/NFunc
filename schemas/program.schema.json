@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nfunc.example/schema/v1/program.schema.json",
+  "title": "NFunc source graph and linked plan",
+  "description": "Data only. Tensor unification, reachability, effect restrictions, signatures and provider resolution are checked by the compiler.",
+  "type": "object",
+  "required": ["inputs", "nodes", "outputs"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {"enum": ["nfunc.program/1", "nfunc.plan/1"], "default": "nfunc.program/1"},
+    "inputs": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/port"},
+      "additionalProperties": {"$ref": "function.schema.json#/$defs/tensor"}
+    },
+    "nodes": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": {
+        "oneOf": [
+          {"$ref": "#/$defs/call"},
+          {"$ref": "#/$defs/constant"},
+          {"$ref": "#/$defs/branch"}
+        ]
+      }
+    },
+    "outputs": {
+      "$ref": "#/$defs/references",
+      "minProperties": 1
+    }
+  },
+  "if": {
+    "required": ["format"],
+    "properties": {"format": {"const": "nfunc.plan/1"}}
+  },
+  "then": {
+    "properties": {
+      "nodes": {
+        "items": {
+          "if": {"required": ["call"]},
+          "then": {"required": ["provider", "version", "fingerprint"]}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_.-]{0,126}$"},
+    "port": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,62}$"},
+    "reference": {
+      "type": "string",
+      "pattern": "^(?:\\$|[A-Za-z_][A-Za-z0-9_.-]{0,126}\\.)[A-Za-z_][A-Za-z0-9_]{0,62}$",
+      "description": "A $program_input or node_id.output_port reference."
+    },
+    "references": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/port"},
+      "additionalProperties": {"$ref": "#/$defs/reference"}
+    },
+    "after": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+    "repeat": {
+      "type": "object",
+      "required": ["max_steps", "carry"],
+      "additionalProperties": false,
+      "properties": {
+        "max_steps": {"type": "integer", "minimum": 1, "maximum": 10000},
+        "carry": {
+          "description": "Mapping from next input name to previous output name.",
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/port"},
+          "additionalProperties": {"$ref": "#/$defs/port"}
+        },
+        "until": {"$ref": "#/$defs/port", "description": "A scalar boolean result port."}
+      }
+    },
+    "call": {
+      "type": "object",
+      "required": ["id", "call", "args"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "call": {"$ref": "#/$defs/id"},
+        "args": {"$ref": "#/$defs/references"},
+        "provider": {"$ref": "#/$defs/id"},
+        "version": {"type": "string", "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)$"},
+        "fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "after": {"$ref": "#/$defs/after"},
+        "repeat": {"$ref": "#/$defs/repeat"}
+      }
+    },
+    "literal": {
+      "anyOf": [
+        {"type": ["boolean", "number"]},
+        {"type": "array", "items": {"$ref": "#/$defs/literal"}}
+      ]
+    },
+    "constant": {
+      "type": "object",
+      "required": ["id", "type", "const"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "type": {"$ref": "function.schema.json#/$defs/tensor"},
+        "const": {"$ref": "#/$defs/literal"},
+        "after": {"$ref": "#/$defs/after"}
+      }
+    },
+    "branch": {
+      "type": "object",
+      "required": ["id", "if", "then", "else"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "if": {"$ref": "#/$defs/reference"},
+        "then": {"$ref": "#/$defs/reference"},
+        "else": {"$ref": "#/$defs/reference"},
+        "after": {"$ref": "#/$defs/after"}
+      }
+    }
+  }
+}
